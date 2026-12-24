@@ -1,0 +1,86 @@
+<view class="container">
+  <!-- 当前关联待办 -->
+  <view class="card task-banner" bindtap="goSelectTask">
+    <view class="task-banner-left">
+      <text class="badge {{mode === 'focus' ? 'badge-focus' : 'badge-break'}}">
+        {{mode === 'focus' ? '专注中' : '休息中'}}
+      </text>
+      <text class="task-banner-title">{{activeTaskTitle || '自由专注（点击关联待办）'}}</text>
+    </view>
+    <text class="task-banner-arrow">切换 ›</text>
+  </view>
+
+  <!-- 圆形倒计时 -->
+  <view class="timer-card card">
+    <view class="mode-tabs">
+      <view
+        class="mode-tab {{mode === 'focus' ? 'mode-tab-active' : ''}}"
+        data-mode="focus"
+        bindtap="switchMode"
+      >专注</view>
+      <view
+        class="mode-tab {{mode === 'break' ? 'mode-tab-active break-active' : ''}}"
+        data-mode="break"
+        bindtap="switchMode"
+      >短休</view>
+    </view>
+
+    <view class="ring-wrapper">
+      <canvas type="2d" id="timerCanvas" class="timer-canvas"></canvas>
+      <view class="ring-center">
+        <text class="time-text">{{formattedTime}}</text>
+        <text class="status-subtext">
+          {{isRunning ? (mode === 'focus' ? '保持心流，减少干扰' : '起身活动，放松眼睛') : '准备就绪'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 预设时长 -->
+    <view class="preset-row" wx:if="{{mode === 'focus'}}">
+      <view
+        wx:for="{{focusPresets}}"
+        wx:key="*this"
+        class="preset-chip {{selectedMinutes === item ? 'preset-chip-active' : ''}}"
+        data-minutes="{{item}}"
+        bindtap="selectPreset"
+      >
+        {{item}} 分钟
+      </view>
+    </view>
+    <view class="preset-row" wx:else>
+      <view
+        wx:for="{{breakPresets}}"
+        wx:key="*this"
+        class="preset-chip {{selectedMinutes === item ? 'preset-chip-break' : ''}}"
+        data-minutes="{{item}}"
+        bindtap="selectPreset"
+      >
+        {{item}} 分钟
+      </view>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="actions-row">
+      <button
+        class="btn-primary {{mode === 'break' ? 'btn-break' : ''}}"
+        bindtap="toggleTimer"
+      >
+        {{isRunning ? '暂停' : '开始'}}
+      </button>
+      <button class="btn-secondary" bindtap="resetTimer">重置</button>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="summary-num">{{todayCount}}</text>
+      <text class="summary-label">今日完成番茄</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-num">{{todayMinutes}}</text>
+      <text class="summary-label">今日专注分钟</text>
+    </view>
+  </view>
+</view>

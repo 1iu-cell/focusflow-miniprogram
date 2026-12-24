@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 核心数据卡片 -->
+  <view class="stats-grid">
+    <view class="card stat-box">
+      <text class="stat-val">{{totalCount}}</text>
+      <text class="stat-label">累计专注(次)</text>
+    </view>
+    <view class="card stat-box">
+      <text class="stat-val">{{totalMinutes}}</text>
+      <text class="stat-label">累计时长(分)</text>
+    </view>
+    <view class="card stat-box">
+      <text class="stat-val">{{todayMinutes}}</text>
+      <text class="stat-label">今日时长(分)</text>
+    </view>
+  </view>
+
+  <!-- 最近7天柱状图 -->
+  <view class="card chart-card">
+    <view class="section-header">
+      <text class="section-title">近 7 天专注趋势</text>
+      <text class="muted section-sub">单位：分钟</text>
+    </view>
+    <view class="bar-chart">
+      <view wx:for="{{weeklyBars}}" wx:key="dateKey" class="bar-col">
+        <text class="bar-num">{{item.minutes > 0 ? item.minutes : ''}}</text>
+        <view class="bar-track">
+          <view class="bar-fill" style="height: {{item.heightPct}}%;"></view>
+        </view>
+        <text class="bar-date">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card history-card">
+    <view class="section-header">
+      <text class="section-title">最近记录</text>
+      <text class="clear-btn" wx:if="{{records.length > 0}}" bindtap="handleClear">清空记录</text>
+    </view>
+
+    <view wx:if="{{records.length > 0}}" class="record-list">
+      <view wx:for="{{records}}" wx:key="id" class="record-item">
+        <view class="record-left">
+          <text class="record-dot {{item.mode === 'break' ? 'dot-break' : ''}}"></text>
+          <view>
+            <text class="record-title">{{item.taskTitle}}</text>
+            <text class="record-time">{{item.dateKey}} {{item.timeText}}</text>
+          </view>
+        </view>
+        <text class="record-min">+{{item.minutes}} 分钟</text>
+      </view>
+    </view>
+
+    <view wx:else class="empty-history">
+      <text class="muted">完成一次专注后，记录会出现在这里</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+page {
+  background-color: #f6f7fb;
+  color: #1f2430;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 28rpx 32rpx 48rpx;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(25, 35, 60, 0.04);
+}
+
+.muted {
+  color: #8c95a6;
+}

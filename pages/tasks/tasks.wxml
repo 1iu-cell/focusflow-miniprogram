@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 新增待办表单 -->
+  <view class="card add-card">
+    <input
+      class="task-input"
+      placeholder="输入待办事项，例如：整理项目文档"
+      value="{{inputValue}}"
+      maxlength="40"
+      bindinput="onInputChange"
+      confirm-type="done"
+      bindconfirm="addTask"
+    />
+    <view class="tag-row">
+      <view class="tag-list">
+        <view
+          wx:for="{{tags}}"
+          wx:key="*this"
+          class="tag-chip {{selectedTag === item ? 'tag-chip-active' : ''}}"
+          data-tag="{{item}}"
+          bindtap="selectTag"
+        >
+          {{item}}
+        </view>
+      </view>
+      <button class="add-btn" bindtap="addTask">添加</button>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <text class="filter-title">待办列表（{{pendingCount}} 项未完成）</text>
+    <text class="clear-done" wx:if="{{hasDone}}" bindtap="clearDone">清除已完成</text>
+  </view>
+
+  <!-- 待办列表 -->
+  <view wx:if="{{tasks.length > 0}}" class="task-list">
+    <view
+      wx:for="{{tasks}}"
+      wx:key="id"
+      class="card task-item {{item.done ? 'task-done' : ''}}"
+    >
+      <view class="task-left" data-id="{{item.id}}" bindtap="toggleDone">
+        <view class="checkbox {{item.done ? 'checkbox-checked' : ''}}">
+          <text wx:if="{{item.done}}" class="check-icon">✓</text>
+        </view>
+        <view class="task-content">
+          <text class="task-title">{{item.title}}</text>
+          <view class="task-meta">
+            <text class="task-tag">{{item.tag}}</text>
+            <text class="task-pomo">🍅 {{item.pomodoros || 0}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="task-actions">
+        <text
+          wx:if="{{!item.done}}"
+          class="action-focus {{activeTaskId === item.id ? 'action-focus-on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="focusThisTask"
+        >
+          {{activeTaskId === item.id ? '专注中' : '去专注'}}
+        </text>
+        <text class="action-del" data-id="{{item.id}}" bindtap="deleteTask">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-box">
+    <text class="empty-title">暂无待办</text>
+    <text class="empty-desc">在上方输入今天想完成的事情吧</text>
+  </view>
+</view>

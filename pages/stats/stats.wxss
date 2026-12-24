@@ -1,0 +1,160 @@
+.stats-grid {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26rpx 12rpx;
+}
+
+.stat-val {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ef5b4c;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8c95a6;
+  margin-top: 8rpx;
+}
+
+.chart-card {
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2430;
+}
+
+.section-sub {
+  font-size: 22rpx;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 240rpx;
+  padding-top: 20rpx;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.bar-num {
+  font-size: 20rpx;
+  color: #ef5b4c;
+  height: 28rpx;
+  line-height: 28rpx;
+}
+
+.bar-track {
+  flex: 1;
+  width: 24rpx;
+  background-color: #f2f4f8;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin: 8rpx 0 12rpx;
+}
+
+.bar-fill {
+  width: 100%;
+  background-color: #ef5b4c;
+  border-radius: 999rpx;
+  min-height: 4rpx;
+  transition: height 0.3s ease;
+}
+
+.bar-date {
+  font-size: 22rpx;
+  color: #8c95a6;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #f1f3f7;
+}
+
+.record-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.record-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background-color: #ef5b4c;
+  flex-shrink: 0;
+}
+
+.record-dot.dot-break {
+  background-color: #1fb874;
+}
+
+.record-title {
+  display: block;
+  font-size: 28rpx;
+  color: #1f2430;
+  font-weight: 500;
+}
+
+.record-time {
+  display: block;
+  font-size: 22rpx;
+  color: #8c95a6;
+  margin-top: 4rpx;
+}
+
+.record-min {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 48rpx 0;
+}
