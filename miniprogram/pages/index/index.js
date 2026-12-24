@@ -1,4 +1,4 @@
-const storage = require('../../utils/storage');
+const api = require('../../utils/api');
 
 const FOCUS_PRESETS = [15, 25, 45];
 const BREAK_PRESETS = [5, 10];
@@ -100,14 +100,15 @@ Page({
     return `${m}:${s}`;
   },
 
-  syncActiveTask() {
+  async syncActiveTask() {
     const app = getApp();
     const activeId = app.globalData.activeTaskId;
     if (!activeId) {
       this.setData({ activeTaskId: '', activeTaskTitle: '' });
       return;
     }
-    const found = storage.getTasks().find((t) => t.id === activeId && !t.done);
+    const { tasks } = await api.fetchTasks();
+    const found = tasks.find((t) => t.id === activeId && !t.done);
     if (found) {
       this.setData({ activeTaskId: found.id, activeTaskTitle: found.title });
     } else {
@@ -116,15 +117,11 @@ Page({
     }
   },
 
-  refreshTodaySummary() {
-    const todayKey = storage.formatDateKey();
-    const todayRecords = storage
-      .getRecords()
-      .filter((r) => r.dateKey === todayKey && r.mode === 'focus');
-    const todayMinutes = todayRecords.reduce((sum, r) => sum + (r.minutes || 0), 0);
+  async refreshTodaySummary() {
+    const { stats } = await api.fetchStatsAndRecords();
     this.setData({
-      todayCount: todayRecords.length,
-      todayMinutes
+      todayCount: stats.todayCount,
+      todayMinutes: stats.todayMinutes
     });
   },
 
@@ -214,12 +211,12 @@ Page({
     );
   },
 
-  completeTimer() {
+  async completeTimer() {
     this.clearTimer();
     wx.vibrateLong({ fail: () => {} });
 
     const { mode, selectedMinutes, activeTaskId, activeTaskTitle } = this.data;
-    storage.addRecord({
+    await api.submitRecord({
       taskId: mode === 'focus' ? activeTaskId : '',
       taskTitle: activeTaskTitle || (mode === 'focus' ? '自由专注' : '短时休息'),
       minutes: selectedMinutes,

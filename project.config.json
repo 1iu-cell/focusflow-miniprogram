@@ -44,6 +44,7 @@
     "userConfirmedUseCompilerModuleSwitch": false
   },
   "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
   "libVersion": "3.3.5",
   "appid": "touristappid",
   "projectname": "focusflow-miniprogram",

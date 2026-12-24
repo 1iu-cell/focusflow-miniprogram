@@ -1,4 +1,4 @@
-const storage = require('../../utils/storage');
+const api = require('../../utils/api');
 
 Page({
   data: {
@@ -15,9 +15,10 @@ Page({
     this.loadTasks();
   },
 
-  loadTasks() {
+  async loadTasks() {
     const app = getApp();
-    const tasks = storage.getTasks().sort((a, b) => Number(a.done) - Number(b.done));
+    const { tasks: rawTasks } = await api.fetchTasks();
+    const tasks = rawTasks.slice().sort((a, b) => Number(a.done) - Number(b.done));
     const pendingCount = tasks.filter((t) => !t.done).length;
     const hasDone = tasks.some((t) => t.done);
     this.setData({
@@ -36,41 +37,29 @@ Page({
     this.setData({ selectedTag: e.currentTarget.dataset.tag });
   },
 
-  addTask() {
+  async addTask() {
     const title = this.data.inputValue.trim();
     if (!title) {
       wx.showToast({ title: '请输入待办内容', icon: 'none' });
       return;
     }
-    const tasks = storage.getTasks();
-    tasks.unshift({
-      id: `task-${Date.now()}`,
-      title,
-      tag: this.data.selectedTag,
-      done: false,
-      pomodoros: 0,
-      createdAt: Date.now()
-    });
-    storage.saveTasks(tasks);
+    await api.createTask(title, this.data.selectedTag);
     this.setData({ inputValue: '' });
-    this.loadTasks();
+    await this.loadTasks();
   },
 
-  toggleDone(e) {
+  async toggleDone(e) {
     const id = e.currentTarget.dataset.id;
     const app = getApp();
-    const tasks = storage.getTasks().map((t) => {
-      if (t.id === id) {
-        const nextDone = !t.done;
-        if (nextDone && app.globalData.activeTaskId === id) {
-          app.globalData.activeTaskId = '';
-        }
-        return { ...t, done: nextDone };
-      }
-      return t;
-    });
-    storage.saveTasks(tasks);
-    this.loadTasks();
+    const target = this.data.tasks.find((t) => t.id === id);
+    if (!target) return;
+
+    const nextDone = !target.done;
+    if (nextDone && app.globalData.activeTaskId === id) {
+      app.globalData.activeTaskId = '';
+    }
+    await api.toggleTaskDone(id, nextDone);
+    await this.loadTasks();
   },
 
   focusThisTask(e) {
@@ -82,20 +71,18 @@ Page({
     });
   },
 
-  deleteTask(e) {
+  async deleteTask(e) {
     const id = e.currentTarget.dataset.id;
     const app = getApp();
     if (app.globalData.activeTaskId === id) {
       app.globalData.activeTaskId = '';
     }
-    const tasks = storage.getTasks().filter((t) => t.id !== id);
-    storage.saveTasks(tasks);
-    this.loadTasks();
+    await api.removeTask(id);
+    await this.loadTasks();
   },
 
-  clearDone() {
-    const tasks = storage.getTasks().filter((t) => !t.done);
-    storage.saveTasks(tasks);
-    this.loadTasks();
+  async clearDone() {
+    await api.clearDoneTasks();
+    await this.loadTasks();
   }
 });
